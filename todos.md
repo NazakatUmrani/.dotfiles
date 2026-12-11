@@ -7,3 +7,13 @@
 4. Scripts menu rofi
 
 5. Power Profile menu to select profiles from waybar module itself
+
+6. Battery module waybar hover should expand selected profile maybe (performance - battery saver etc)
+
+7. Fix: .dotfiles/configs/hypr/scripts/battery-save.sh
+    unknown request
+    unknown request
+    unknown request
+    unknown request
+    unknown request
+    unknown request

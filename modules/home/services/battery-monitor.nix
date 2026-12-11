@@ -6,6 +6,7 @@ let
     name = "battery-monitor";
 
     runtimeInputs = [
+      pkgs.dunst
       pkgs.coreutils
       pkgs.libnotify
     ];
@@ -36,25 +37,19 @@ let
       STATE_FILE="$STATE_DIR/state"
 
       mkdir -p "$STATE_DIR"
+      
+      NOTIFY_ID="9001"
 
       notify() {
         local urgency="$1"
         local title="$2"
         local message="$3"
-        local replace_id="''${4:-}"
 
-        if [[ -n "$replace_id" ]]; then
-          dunstify \
-            --appname="Battery Monitor" \
-            --urgency="$urgency" \
-            --replace="$replace_id" \
-            "$title" "$message" || true
-        else
-          notify-send \
-            --app-name="Battery Monitor" \
-            --urgency="$urgency" \
-            "$title" "$message" || true
-        fi
+        dunstify \
+          --appname="Battery Monitor" \
+          --urgency="$urgency" \
+          --replace-id="$NOTIFY_ID" \
+          "$title" "$message" || true
       }
 
       # Detect AC / USB-C power connection
