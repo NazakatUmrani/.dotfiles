@@ -149,13 +149,37 @@ tooltip label {
     padding: 2px 20px;
     border: 2px solid #665c54;
 }
-#battery {
-    color: #ff5a67;
+#power {
     background: #282828;
     border-radius: 15px 30px 15px 30px;
     margin: 5px;
-    padding: 2px 20px;
+    padding: 2px 16px;
     border: 2px solid #665c54;
+}
+#custom-power-performance,
+#custom-power-balanced,
+#custom-power-saver {
+    background: transparent;
+    border: none;
+    margin: 0px;
+    padding: 0px 8px;
+}
+#custom-power-performance.active,
+#custom-power-balanced.active,
+#custom-power-saver.active {
+    color: #b8bb26;
+}
+#custom-power-performance.inactive,
+#custom-power-balanced.inactive,
+#custom-power-saver.inactive {
+    color: #928374;
+}
+#battery {
+    color: #ff5a67;
+    background: transparent;
+    border: none;
+    margin: 0px;
+    padding: 0px 4px;
 }
 #network {
     color: #f08e48;

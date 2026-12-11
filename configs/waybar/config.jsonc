@@ -21,7 +21,7 @@
     "hyprland/workspaces",
     // "memory",
     // "disk"
-    "battery",
+    "group/power",
   ],
 
   "modules-right": [
@@ -188,17 +188,58 @@
     "escape": true,
   },
 
+  "group/power": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "power-drawer-child",
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "battery",
+      "custom/power-performance",
+      "custom/power-balanced",
+      "custom/power-saver"
+    ]
+  },
+
+  "custom/power-performance": {
+    "format": "",
+    "return-type": "json",
+    "interval": 2,
+    "exec": "$HOME/.config/waybar/scripts/power-profile.sh performance",
+    "on-click": "$HOME/.config/waybar/scripts/power-profile.sh performance set",
+    "tooltip": true
+  },
+
+  "custom/power-balanced": {
+    "format": "",
+    "return-type": "json",
+    "interval": 2,
+    "exec": "$HOME/.config/waybar/scripts/power-profile.sh balanced",
+    "on-click": "$HOME/.config/waybar/scripts/power-profile.sh balanced set",
+    "tooltip": true
+  },
+
+  "custom/power-saver": {
+    "format": "",
+    "return-type": "json",
+    "interval": 2,
+    "exec": "$HOME/.config/waybar/scripts/power-profile.sh power-saver",
+    "on-click": "$HOME/.config/waybar/scripts/power-profile.sh power-saver set",
+    "tooltip": true
+  },
   "battery": {
     "states": {
       "warning": 30,
-      "critical": 15,
+      "critical": 15
     },
     "format": "{icon} {capacity}%",
     "format-charging": "󰂄 {capacity}%",
     "format-plugged": "󱘖 {capacity}%",
     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-    "on-click": "",
+    "on-click-right": "$HOME/.config/waybar/scripts/power-profile.sh select",
     "tooltip": false,
-    "interval": 5,
+    "interval": 5
   },
 }
