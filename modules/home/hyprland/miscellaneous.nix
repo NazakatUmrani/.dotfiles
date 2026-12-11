@@ -410,6 +410,11 @@ in
             blur = true;
           }
         ];
+
+        workspace_rule = {
+          workspace = "s[true]";
+          gaps_out = 0.8;
+        };
       };
     };
 
